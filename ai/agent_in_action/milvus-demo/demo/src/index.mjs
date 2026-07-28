@@ -17,7 +17,7 @@ const VECTOR_DIM = 1024;
 
 const embeddings = new OpenAIEmbeddings({
   apiKey: process.env.OPENAI_API_KEY,
-  model: process.env.EMBEDDINGS_MODEL_NAME,
+  model: process.env.EMBEDDINGS_MODEL,
   configuration: {
     baseURL: process.env.OPENAI_BASE_URL
   },
