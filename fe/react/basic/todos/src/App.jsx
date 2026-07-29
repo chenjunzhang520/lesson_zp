@@ -1,28 +1,48 @@
 import { 
-  useState 
-} from 'react';
+  useState, 
+  useEffect
+ } from 'react';
 import TodoInput from './components/TodoInput';
 import TodoList from './components/TodoList';
 import TodoStatus from './components/TodoStatus';
+import './App.css'
 
+const Demo = () => {
+  return (
+    <>
+      Demo
+    </>
+  )
+}
 const App = () => {
-  const [todos, setTodos] = useState([
-    {
-      id: 1,
-      text: '学习react',
-      completed: false
-    },
-    {
-      id: 2,
-      text: '学习AI',
-      completed: false
-    },
-    {
-      id: 3,
-      text: '学习MCP',
-      completed: true
-    }
-  ]);
+  const [count, setCount] = useState(0);
+  const [todos, setTodos] = useState(() => {
+    return JSON.parse(localStorage.getItem('todos'))
+  });
+
+  // 副作用
+  useEffect(() => {
+    console.log('挂载后执行');
+    console.log('count改变后也执行')
+  },[count]);
+  // 副作用 生命周期
+  useEffect(() => {
+    // 响应式状态改变，组件要热更新，将函数重新执行一遍
+    // 挂载后，更新
+    console.log('挂载后执行');
+    console.log('每次更新都执行')
+  });  // 依赖项数组
+  useEffect(() => {
+    // 响应式状态改变，组件要热更新，将函数重新执行一遍
+    // 挂载后，更新
+    console.log('挂载后执行');
+    console.log('todos 更新后执行')
+    localStorage.setItem('todos', JSON.stringify(todos));
+  },[todos]);
+  console.log('组件函数运行，组件准备渲染')
+  const countBy = () => {
+    setCount(count + 1);
+  }
 
   // 添加todo的方法 父组件管理
   const addTodo = (text) => {
@@ -55,6 +75,9 @@ const App = () => {
 
   return (
     <div>
+      Count: {count}
+      <button onClick={countBy}>count++</button>
+      {count % 2 === 0 && <Demo />}
       <h1>My Todo List</h1>
       {/* 自定义事件 */}
       <TodoInput onAdd={addTodo} />
