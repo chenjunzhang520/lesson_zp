@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPA</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#/page1">页面一</a></li>
+                <li><a href="#/page2">页面二</a></li> 
+                <li><a href="#/page3">页面三</a></li>
+            </ul>
+            </nav>
+    </header>
+    <div id="container"></div>
+    <script>
+        // 挂载点 只需动态修改它
+        // spa 极大的提升了用户体验
+        class HashRouter {
+            constructor() {
+                // this 实例
+                this.router = {}; // 前后端分离的，前端也要有独立的路由
+                // 传统的多页开发，前端没有独立的路由  前端路由集合
+                window.addEventListener('hashchange', 
+                // this 指向事件发生的对象
+                // apply call 手动指定this 区别是参数是否是数组
+                // bind 返回一个新函数，
+                this.load.bind(this)
+            )
+            }
+            register(hash, callback) {
+                this.router[hash] = callback;
+            }
+            load(event) {
+                // 对象的属性或方法
+                console.log(this);  
+                let hash = location.hash.slice(1);
+                let handler;
+                if (!hash) {
+
+                } else {
+                    handler = this.router[hash];
+                }
+                // this 对象
+                handler.call(this);
+                // console.log(hash);
+            }
+        }
+        // 前端路由
+        let router = new HashRouter(); 
+        let container = document.getElementById('container')
+        router.register('/page1', () => container.innerHTML = '页面一')
+        router.register('/page2', () => container.innerHTML = '页面二')
+        router.register('/page3', () => container.innerHTML = '页面三')
+    </script>
+</body>
+</html>

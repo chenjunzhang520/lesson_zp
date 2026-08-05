@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hash</title>
+</head>
+<body>
+    <!-- 锚点链接 -->
+    <a name="top"></a>
+    <a href="#bottom">去到底部</a>
+    <div style="height: 200vh;background-color: aquamarine;"></div>
+    <a href="#top">回到顶部</a>
+    <div style="height: 300vh;background-color: blueviolet;"></div>
+    <a name="bottom"></a>
+    <script>
+        window.addEventListener('hashchange', function(event) {
+            console.log('hash 改变了');
+            console.log(event.newURL);
+            console.log(event.oldURL);
+        })
+    </script>
+</body>
+</html>
