@@ -4,7 +4,9 @@ import {
 } from 'react'
 import {
   // location.hash
-  HashRouter as Router,  // 前端路由  #/  hashchange
+  // HashRouter as Router,  // 前端路由  #/  hashchange
+  // 前端路由有两种， HashRouter 老的,  html5 history 
+  BrowserRouter as Router,
   Routes, // 路由配置数组 都是组件
   Route, // 路由配置项
 } from 'react-router-dom'
@@ -22,6 +24,9 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 const Products = lazy(() => import('./pages/Products'))
 const ProductDetail = lazy(() => import('./pages/Products/Detail'))
 const NewProduct = lazy(() => import('./pages/Products/New'))
+const Login = lazy(() => import('./pages/Login'))
+const ProtectRoute = lazy(() => import('./ProtectRoute'))
+const Pay = lazy(() => import('./pages/Pay'))
 
 const App = () => {
   return (
@@ -44,7 +49,20 @@ const App = () => {
               <Route path=":productId" element={<ProductDetail />} />
               <Route path="new" element={<NewProduct />} />
             </Route>
+            {/* /home 首页， 重定向到 /
+                /user/:id  登录? 送到 /login  登陆后送回           
+            */}
             <Route path="/old-path" element={<Navigate replace to="/new-path" />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/pay" element={
+              // 门禁保安
+              // Pay 要进的房间
+              // children 用来定制化组件
+              <ProtectRoute>
+                {/* children */}
+                <Pay />
+              </ProtectRoute>
+            } />
             {/*  * 贪婪匹配所有，最后404兜底 */}
             <Route path="*" element={<NotFound />} />
           </Routes>
