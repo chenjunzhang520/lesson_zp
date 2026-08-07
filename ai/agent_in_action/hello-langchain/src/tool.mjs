@@ -45,7 +45,7 @@ const tools = [
     readFileTool
 ]
 
-// langchian 提供了llm 和tools 注册的抽象
+// langchain 提供了llm 和tools 注册的抽象
 const modelWithTools = model.bindTools(tools);
 
 const messages = [
