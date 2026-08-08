@@ -3,9 +3,9 @@ import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';
 import {z} from 'zod';
 const database = {  // 假数据，未来可以走数据库
     users: {
-        '001': {id: '001', name: '王sir', email: '111@qq.com', role: 'admin' },
+        '001': {id: '001', name: '王', email: '111@qq.com', role: 'admin' },
         '002': {id: '002', name: '王子', email: '222@qq.com', role: 'user' },
-        '003': {id: '003', name: '歌神', email: '333@qq.com', role: 'user' }
+        '003': {id: '003', name: '神', email: '333@qq.com', role: 'user' }
     }
 }
 
