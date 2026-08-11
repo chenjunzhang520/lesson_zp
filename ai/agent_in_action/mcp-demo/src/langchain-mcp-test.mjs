@@ -41,8 +41,8 @@ for (const [serverName, resources] of Object.entries(res)) {
     }
 }
 console.log(resourceContent, '========================');
-const modelWithTools = model.bindTools(tools);
 
+const modelWithTools = model.bindTools(tools);
 async function runAgentWithTools(query, maxIterations = 30) {
     const messages = [
         new SystemMessage(resourceContent),

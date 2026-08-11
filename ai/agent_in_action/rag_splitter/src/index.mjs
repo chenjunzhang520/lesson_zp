@@ -38,7 +38,7 @@ const embeddings = new OpenAIEmbeddings({
 // cheerio 可以传递css 选择器 来提取文档内容 缩小范围
 // 爬取指定内容 + Document标准
 const cheerioLoader = new CheerioWebBaseLoader(
-    'https://juejin.cn/post/7660707431753678854',
+    'https://juejin.cn/post/7668573629286678564',
     {
         selector: '.main-area p'  // 文章段落
     }

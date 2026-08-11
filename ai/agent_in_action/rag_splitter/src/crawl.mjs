@@ -11,7 +11,7 @@ import * as cheerio from 'cheerio';
 // html 字符串-》 DOM 树结构， -》 css selector 入参=》
 // 树的遍历-》 节点返回。
 // 目标url 小蜘蛛爬取
-const targetUrl = 'https://juejin.cn/post/7660707431753678854';
+const targetUrl = 'https://juejin.cn/post/7668573629286678564';
 
 async function crawlPage() {
   try {
