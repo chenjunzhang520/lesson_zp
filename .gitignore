@@ -28,3 +28,9 @@ Thumbs.db
 # Logs
 logs/
 *.log
+
+# Docker data volumes
+backend/docker/milvus-docker/volumes/
+
+# Runtime data
+chat_history.json

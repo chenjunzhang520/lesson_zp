@@ -78,7 +78,7 @@ async function runAgentWithTools(query, maxIterations=30) {
             这样就对了！workingDirectory 已经切换到 react-todo-app，直接执行命令即可
 
             回复要简洁，只说做了什么
-        
+
         `),
         new HumanMessage(query)
     ];
