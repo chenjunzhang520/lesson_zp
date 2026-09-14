@@ -22,7 +22,7 @@ AI 硬件   录音 -> 文本 -> 会议纪要 -> skill 自动化
   重复的工作、专业的技能， skill.md 记录下来
   prompt 固化在我们的项目中了。
 - skill - creator
-  会有自己封装skill的需求，当我们频繁重复的时候
+  会有自己封装skill的需求，当我们频繁重复的时候  
   anthorpic 官方推出的 skill-creator 标准化、简化skill 的封装
 
   随时创建自己的skill 

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>SSE DEMO</h1>
+    <div id="result"></div>
+    <script>
+        const result = document.getElementById('result');
+        // 怎么发起连接stream sse?
+        const eventSource = new EventSource('http://localhost:3000/stream');
+        // chunk 到达的时候
+        eventSource.onmessage = (e) => {
+            console.log(e.data);
+            result.innerHTML += e.data;
+        }
+    </script>
+</body>
+</html>
