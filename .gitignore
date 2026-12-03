@@ -34,3 +34,6 @@ backend/docker/milvus-docker/volumes/
 
 # Runtime data
 chat_history.json
+
+# WorkBuddy tool metadata
+.workbuddy/
