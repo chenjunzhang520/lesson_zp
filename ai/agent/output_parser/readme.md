@@ -66,3 +66,24 @@ parser.parse() 去除markdown 拿到json
 - fromZodSchema
 
 下游业务用上靠谱的JSON 输出
+
+- tool
+  参数的schema 约束，顺手完成了llm 输出的格式化，结构化
+  - 来自llm 原生的工作机制
+  - 非常严苛且准确的的校验参数 利用
+  - 工具函数没有执行?
+
+没有必要用output parser 了，tool calls 的参数，也能拿到结构化的数据，而且，
+因为tool_calls llm 自身的机制，会更严格，更好。
+
+为了语义化，langchain 封装了 model,withStructuredOutput 方法
+高阶API，它的内部实现 tool call
+有些大模型不支持tool call，降级为使用Prompt + JSON 描述来做
+
+JsonOutputParser -> StructuredOutputParser(fromNameAndDescription + fromZodSchema) -> tool call (args) -> model.withStructuredOutput(schema) 可读性
+
+output-parser 模块 是不是可以丢了? 
+不可以，格式化输出，不只有JSON格式，XML，YAML等
+推荐用的model.withStructuredOutput ，格式特殊，用 output_parsers 解析
+
+流式输出 

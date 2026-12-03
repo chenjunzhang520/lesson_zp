@@ -32,7 +32,10 @@ const modelWithTool = model.bindTools(
 
 // 这个工具不是为了直接调用，只做schema 校验，而是为了方便后续的解析和处理
 const response = await modelWithTool.invoke('请介绍一下居里夫人的详细信息');
+console.log(response);
 console.log(response.tool_calls[0].args);
 // 通过返回tool_calls信息，也能拿到结构化的数据
 // 这种方式比output parser 更好
 // output parser 模块还有存在的必要吗
+
+// que -> llm 生成 -> tool 想解决 -> schema 解析参数 -> 结构化数据
